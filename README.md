@@ -1,14 +1,17 @@
-# BALSONS Store Manager Portal
+# BALSONS Store Manager Portal (with Google Sheets Dual Sync)
 
-Standalone web portal for managing BALSONS heavy machinery erection tools, inventory, crew custody (issue/return), RFQ costing (INR), and HSE compliance gaps.
+Standalone BALSONS-branded web portal for heavy machinery erection tools inventory, crew custody (issue/return), RFQ costing (INR), and HSE compliance gaps — wired for two-way (dual) sync with Google Sheets.
 
-## Live Hosting (GitHub Pages)
-1. Upload `index.html`, `README.md`, and `.nojekyll` to the root of a GitHub repository.
-2. Open **Settings → Pages** in your repository.
-3. Under **Build and deployment → Source**, select **Deploy from a branch**.
-4. Choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
-5. Your portal will be live within 1–2 minutes at `https://<your-username>.github.io/<repo-name>/`.
+## 1. Host on GitHub Pages
+1. Upload `index.html`, `.nojekyll`, and `README.md` to the root of your GitHub repository.
+2. Go to **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
 
-## Data Persistence & Backup
-- Edits, crew loans, and unit prices are saved automatically in your browser's `localStorage`.
-- To move or share updated store records across devices, use **Backup JSON** and **Import JSON** on the Dashboard tab.
+## 2. Wire Up Google Sheets Two-Way Sync (2 Minutes)
+1. Open your Google Sheet: **BALSONS Store Manager — Master Tools Sync (Dec 2026)**.
+2. Click **Extensions → Apps Script**, replace the default code with `google-apps-script/Code.gs` (also copyable inside the portal's **Sheet Sync** button), and click **Save**.
+3. Click **Deploy → New deployment → Web app**:
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+4. Copy the generated Web App URL (`https://script.google.com/macros/s/.../exec`).
+5. Open your portal, click **Sheet Sync** in the top bar, paste the URL, and click **Push Portal → Sheet** once to populate all 261 tools and 9 HSE gaps.
+6. From then on, **Auto-Push** sends every portal edit to the Sheet, **onEdit** stamps timestamps on Sheet edits, and **Dual Sync / Auto-Pull** merges changes from both sides cleanly.
